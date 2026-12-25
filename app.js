@@ -68,8 +68,8 @@ function changeSlide(step) {
   $('.counter i span').style.width=(slide+1)*100/imgs.length+'%';
 }
 let startPoint;
-$('.hero').addEventListener('touchstart', e=>{startPoint=e.touches[0]}, {passive:true});
-$('.hero').addEventListener('touchend', e=>{
+$('.hero')?.addEventListener('touchstart', e=>{startPoint=e.touches[0]}, {passive:true});
+$('.hero')?.addEventListener('touchend', e=>{
   if(!startPoint) return;
   const dx=e.changedTouches[0].clientX-startPoint.clientX, dy=e.changedTouches[0].clientY-startPoint.clientY;
   if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.5) changeSlide(dx<0?1:-1);
@@ -150,6 +150,7 @@ function calendar(list){
   return html+'</div></div><div class="month-list">'+events.map(s=>`<button data-act="details" data-id="${s.id}"><strong>${dateOf(s).getDate()} ${shortMonths[dateOf(s).getMonth()].toLowerCase()}</strong> · ${s.title} ${icon('arrow-up-right')}</button>`).join('')+'</div>';
 }
 function render(){
+  if(!$('#results')){syncHearts(); return}
   const list=filterResults();
   for(const type of ['grid','calendar'])$(`[data-act="${type}"]`).setAttribute('aria-pressed',String(type===view));
   $('#more').innerHTML='';
@@ -200,6 +201,7 @@ function booking(s){
     <div class="step"><button type="button" data-act="minus" aria-label="Retirer une place" disabled>−</button><output id="quantity" aria-label="Nombre de places">1</output><button type="button" data-act="plus" aria-label="Ajouter une place" ${seats(s)<2?'disabled':''}>+</button></div></div>
    <label>Prénom pour la simulation<input id="first-name" required autocomplete="off" placeholder="Camille" maxlength="35" pattern=".*\\S.*"></label>
    <div class="hint"><strong>Réservation de démonstration</strong>Utilise un prénom fictif. Seuls la sortie et le nombre de places sont enregistrés sur cet appareil. Aucune somme ne sera débitée.</div>
+   <a class="doclink book-terms" href="${document.body.hasAttribute('data-single')?'#cgv':'cgv.html'}" target="_blank" rel="noopener noreferrer">Consulter les CGV Team Élite ${icon('arrow-up-right')}</a>
    <div class="sheet-bottom"><div class="price"><small>Total</small><output id="total">${s.price} €</output></div><button class="pill dark" type="submit">Confirmer la démo ${icon('right')}</button></div>
   </form>`);
 }
@@ -263,7 +265,7 @@ function prepareMessage(form){
 }
 function info(){
   sheet('Un aperçu du site',`<p>Cette version présente les sorties de l’hiver 2026–2027 en Île-de-France. Les trois premières reprennent le programme public consulté en décembre 2026. Les autres sorties, les places disponibles, les photos d’illustration et certains détails sont des exemples.</p>
-  <p>Les images ont été générées pour cette maquette. Les favoris et réservations sont des simulations locales. Il n’y a ni paiement ni synchronisation avec le site officiel. Aucun compte n’est créé.</p>
+  <p>Les photos de Marion, Julia et Nayka viennent de la page À propos du site d’origine. Les autres illustrations ont été générées pour cette maquette. Les favoris et réservations sont des simulations locales. Il n’y a ni paiement ni synchronisation avec le site officiel. Aucun compte n’est créé.</p>
   <p>Le programme et les conditions réelles sont à vérifier auprès de l’organisatrice.</p>
   <button class="pill dark" data-act="account">Gérer mes simulations</button>`,'Démonstration');
 }
@@ -271,7 +273,11 @@ function reset(){
   $('#filter-panel').reset();showAll=false;currentMonth=months[0];render();
 }
 function browse(){
-  modal.close();reset();$('#programme').scrollIntoView();
+  modal.close();
+  if(!$('#programme')){ location.href='index.html#programme';return }
+  reset();
+  if($('#programme').closest('[hidden]'))location.hash='programme';
+  else $('#programme').scrollIntoView();
 }
 document.addEventListener('click',async e=>{
   const btn=e.target.closest('[data-act]');
@@ -280,6 +286,14 @@ document.addEventListener('click',async e=>{
   if(!action)return;
   const s=byId(btn.dataset.id);
   switch(action){
+    case 'print': window.print(); break;
+    case 'expand': {
+      const articles=$$('.chapter details');
+      const open=articles.some(el=>!el.open);
+      articles.forEach(el=>{el.open=open});
+      updateExpand();
+      break;
+    }
     case 'menu':toggleMenu(!$('#nav').classList.contains('open'));break;
     case 'prev-slide':changeSlide(-1);break;
     case 'next-slide':changeSlide(1);break;
@@ -324,8 +338,60 @@ document.addEventListener('submit', e=>{
   if(e.target.id==='reserve')confirmBooking(e.target);
   if(e.target.id==='message')prepareMessage(e.target);
 });
-$('#filter-panel').addEventListener('input',()=>{showAll=true;render()});
+$('#filter-panel')?.addEventListener('input',()=>{showAll=true;render()});
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
 render();
 
+
+// Aide à la lecture des conditions et impression des 19 articles.
+function updateExpand(){
+  const toggle=$('[data-act="expand"]');
+  if(toggle)toggle.textContent=$$('.chapter details').every(el=>el.open)?'Tout replier':'Tout déplier';
+}
+if($('.terms-copy')){
+  const articles=$$('.chapter details');
+  articles.forEach(el=>el.addEventListener('toggle',updateExpand));
+  let original;
+  window.addEventListener('beforeprint',()=>{
+    if(!$('.terms-copy').closest('[hidden]') && !original){
+      original=articles.map(el=>el.open);
+      articles.forEach(el=>el.open=true);
+    }
+  });
+  window.addEventListener('afterprint',()=>{
+    if(original)articles.forEach((el,k)=>el.open=original[k]);
+    original=null;
+  });
+  const chapters=$$('.chapter');
+  const links=$$('.legal-side nav a');
+  function markChapter(){
+    if($('.terms-copy').closest('[hidden]'))return;
+    const current=chapters.filter(c=>c.getBoundingClientRect().top<=135).pop() || chapters[0];
+    links.forEach(a=>{
+      if(a.hash==='#'+current.id)a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll',markChapter,{passive:true});
+  window.addEventListener('resize',markChapter);
+  markChapter();
+  function openArticle(){
+    const anchor=document.getElementById(location.hash.slice(1));
+    if(anchor?.matches('.chapter details'))anchor.open=true;
+  }
+  window.addEventListener('hashchange',openArticle);
+  openArticle();
+}
+// Synchronisation après une navigation ou l’ouverture d’un autre onglet.
+function refreshAccount(){
+  if(!persistent || modal.open) return;
+  try {
+    const saved=JSON.parse(localStorage.getItem(storeKey)||'{}');
+    favorites=sorties.filter(s=>saved.favorites?.includes(s.id)).map(s=>s.id);
+    bookings=Array.isArray(saved.bookings)?saved.bookings.filter(b=>b && byId(b.id) && Number.isInteger(b.count) && b.count>0 && b.count<=byId(b.id).seats):[];
+    render();
+  } catch { persistent=false }
+}
+window.addEventListener('pageshow',event=>{if(event.persisted)refreshAccount()});
+window.addEventListener('storage',event=>{if(event.key===storeKey)refreshAccount()});

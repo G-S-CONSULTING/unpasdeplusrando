@@ -8,9 +8,9 @@
   <title>Un Pas de Plus — Randonnées en Île-de-France</title>
   <meta name="description" content="Rejoins Marion pour une randonnée en groupe autour de Paris. Choisis une sortie selon ton niveau, ta disponibilité et ton envie du moment.">
   <link rel="icon" href="assets/icone.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="sorties.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#programme">Passer aux randonnées</a>
@@ -29,8 +29,9 @@
       <nav class="links" aria-label="Navigation principale" id="nav">
         <a href="#accueil" aria-current="location">Accueil</a>
         <a href="#programme">Les randos</a>
-        <a href="#apropos">À propos</a>
+        <a href="a-propos.html">À propos</a>
         <a href="#faq">FAQ</a>
+        <a href="cgv.html">CGV</a>
       </nav>
       <div class="head-actions">
         <button data-act="favorites" aria-label="Mes favoris" class="heart-head"><span data-icon="heart"></span><b id="like-count" hidden></b></button>
@@ -88,9 +89,9 @@
         <div>
           <p class="eyebrow"><span class="dash"></span>L’esprit du groupe</p>
           <h2>On vient pour marcher.<br><em>On revient pour les gens.</em></h2>
-          <p>Un Pas de Plus, c’est le groupe de randonnée de Marion en Île-de-France. Une balade au bord de l’eau, une boucle en forêt ou un défi de 40 km, chacun choisit son aventure.</p>
+          <p>Marion et Julia ont créé Un Pas de Plus pour partager leurs randonnées en Île-de-France. Une balade au bord de l’eau, une boucle en forêt ou un défi de 40 km, chacun choisit son aventure.</p>
           <p>Tu viens en solo ? Au départ, on se présente. En chemin, on fait des pauses et on se retrouve aux croisements. Personne ne termine la rando tout seul.</p>
-          <a href="#programme" class="pill primary">Choisir une sortie <span data-icon="arrow-up-right"></span></a>
+          <a href="a-propos.html" class="pill primary">Découvrir notre histoire <span data-icon="arrow-up-right"></span></a>
         </div>
       </div>
     </section>
@@ -105,15 +106,15 @@
         <details><summary>Est-ce que je peux venir seul·e ?</summary><p>Oui, bien sûr ! Retrouve le groupe au départ. On prend le temps de faire connaissance avant de commencer à marcher.</p></details>
         <details><summary>Que mettre dans mon sac ?</summary><p>Prévois de l’eau, un en-cas, une veste adaptée à la météo et ton pique-nique pour une sortie à la journée. Porte des chaussures de marche que tu as déjà utilisées.</p></details>
         <details><summary>Où se retrouve le groupe ?</summary><p>Le lieu de départ est indiqué sur la fiche. Cette version de démonstration donne un aperçu des sorties. Vérifie le point de rendez-vous exact et l’horaire auprès de l’organisatrice avant de te déplacer.</p></details>
-        <details><summary>Comment fonctionne la réservation ?</summary><p>Ouvre une sortie, choisis le nombre de places et confirme ta simulation. Tu la retrouveras dans « Mon espace » sur ce navigateur. Aucune inscription réelle, aucun débit et aucun envoi d’e-mail ne sont effectués.</p></details>
+        <details><summary>Comment fonctionne la réservation ?</summary><p>Ouvre une sortie, choisis le nombre de places et confirme ta simulation. Tu la retrouveras dans « Mon espace » sur ce navigateur. Aucune inscription réelle, aucun débit et aucun envoi d’e-mail ne sont effectués. <a class="doclink" href="cgv.html">Consulter les CGV Team Élite</a>.</p></details>
       </div>
     </section>
   </main>
   <footer>
     <div class="wrap">
       <div class="foot-top"><div id="brand-foot"></div>
-        <a href="#programme">Les randos</a><a href="#apropos">À propos</a><button data-act="contact">Contact</button>
-        <button data-act="infos">À propos de la démo</button>
+        <a href="#programme">Les randos</a><a href="a-propos.html">À propos</a><a href="cgv.html">CGV</a><button data-act="contact">Contact</button>
+        <button data-act="infos">La démo</button>
         <a class="round" href="#accueil" aria-label="Haut de page"><span data-icon="up"></span></a>
       </div>
       <div class="foot-note"><span>© Un Pas de Plus Rando</span><span>Version de démonstration · Inscriptions et paiements simulés</span></div>

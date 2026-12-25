@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172f25">
+  <meta name="robots" content="noindex,nofollow">
+  <title>À propos — Un Pas de Plus</title>
+  <meta name="description" content="Marion, Julia et Nayka sur les chemins d’Île-de-France. Découvre les origines d’Un Pas de Plus et rencontre l’équipe.">
+  <link rel="icon" href="assets/icone.svg">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="sorties.js"></script>
+  <script defer src="app.js?v=2"></script>
+</head>
+<body class="interior" id="a-propos">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header id="entete">
+    <div class="wrap head-inner">
+      <a class="brand" href="index.html#accueil" aria-label="Un Pas de Plus Rando, accueil">
+        <svg class="brand-mark" viewBox="0 0 64 54" fill="none" aria-hidden="true">
+          <circle cx="43" cy="12" r="8" fill="var(--accent)"/>
+          <g stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 38 24 8l13 19 6-7 18 21M15 21l8 1 4-5M8 41c9-7 23-11 38-9-18 2-23 6-11 9 10 2 14 5 10 9"/>
+            <path d="M10 50c2-3 6-5 12-6"/>
+          </g>
+        </svg>
+        <span>Un Pas de Plus<small>RANDO</small></span>
+      </a>
+      <nav class="links" aria-label="Navigation principale" id="nav">
+        <a href="index.html#accueil">Accueil</a>
+        <a href="index.html#programme">Les randos</a>
+        <a href="a-propos.html" aria-current="page">À propos</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="cgv.html">CGV</a>
+      </nav>
+      <div class="head-actions">
+        <button data-act="favorites" aria-label="Mes favoris" class="heart-head"><span data-icon="heart"></span><b id="like-count" hidden></b></button>
+        <button data-act="account" class="account"><span data-icon="user"></span>Mon espace</button>
+        <button class="burger" data-act="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="contenu">
+    <section class="story" aria-labelledby="titre-histoire">
+      <div class="wrap story-grid">
+        <div class="story-lead">
+          <p class="eyebrow"><span class="dash"></span>À propos de nous</p>
+          <h1 id="titre-histoire">Deux sœurs,<br><em>un même chemin.</em></h1>
+          <p>Pour Marion et Julia, tout a commencé par un besoin de souffler. Le temps d’une journée, laisser les soucis à la maison et prendre la direction de la forêt.</p>
+          <p>De cette envie est né <strong>Un Pas de Plus</strong>. Les deux sœurs ont voulu réunir des gens qui ne se connaissent pas encore sur les sentiers d’Île-de-France, à un prix qui permet de revenir.</p>
+          <a class="pill dark" href="#equipe">Rencontrer l’équipe <span data-icon="arrow-down"></span></a>
+        </div>
+        <div class="portraits">
+          <svg class="trace" viewBox="0 0 640 530" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M22 419C-17 452 20 512 93 500S184 412 148 418C105 425 173 510 298 446S289 145 409 110S540 147 573 65" stroke-dasharray="6 10"/>
+            <g stroke-width="3.5" stroke-linejoin="round"><path d="M573 57C571 55 551 37 552 24a21 21 0 0 1 42 0c0 12-15 28-21 33Z"/><circle cx="573" cy="24" r="7"/></g>
+            <circle cx="22" cy="419" r="7" fill="currentColor"/>
+          </svg>
+          <figure class="print marion"><img src="equipe/marion.webp" width="736" height="758" alt="Marion et Nayka, sa chienne noire et blanche, en forêt"><figcaption>Marion &amp; Nayka</figcaption></figure>
+          <figure class="print julia"><img src="equipe/julia.webp" width="736" height="867" alt="Julia, un jour de soleil sous les arbres"><figcaption>Julia</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section class="crew" id="equipe" aria-labelledby="titre-equipe">
+      <div class="wrap">
+        <p class="eyebrow"><span class="dash"></span>L’équipe</p>
+        <h2 id="titre-equipe">Sur les sentiers <em>avec toi.</em></h2>
+        <div class="roles">
+          <article>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="m3 13 14-6 14 6 14-6v28l-14 6-14-6-14 6zM17 7v28m14-22v28"/><path d="M9 29q3-11 13-6t16-4" stroke-dasharray="1 5"/></svg>
+            <h3>Marion</h3><span>Organisation des randos</span>
+            <p>Souvent en forêt avec Nayka, Marion repère les itinéraires sur AllTrails. C’est elle qui choisit la boucle du dimanche et les grands défis à relever ensemble.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M35 21c0 8-7 14-16 14l-11 5 2-8C6 29 4 25 4 21 4 13 11 7 20 7s15 6 15 14Z"/><path d="M38 18c4 2 6 6 6 10s-2 7-5 9l2 6-10-4q-5 0-8-2M13 21h.3m6.3 0h.3m6.3 0h.3" stroke-width="2.8"/></svg>
+            <h3>Julia</h3><span>Communication</span>
+            <p>Tu hésites entre deux niveaux ou tu viens pour la première fois ? Julia répond à tes questions et t’explique comment se passe la journée, du rendez-vous au retour.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="9" cy="20" rx="4" ry="6" transform="rotate(-25 9 20)"/><ellipse cx="18" cy="11" rx="4" ry="6"/><ellipse cx="30" cy="11" rx="4" ry="6"/><ellipse cx="39" cy="20" rx="4" ry="6" transform="rotate(25 39 20)"/><path d="M11 33c3-4 6-12 13-12s10 8 13 12c4 6-2 11-7 9-5-2-7-2-12 0-5 2-11-3-7-9Z"/></svg>
+            <h3>Nayka</h3><span>Mascotte du groupe</span>
+            <p>Quatre pattes et un faible pour les sous-bois. La chienne de Marion accompagne souvent le groupe. Tu la reconnaîtras à son plastron blanc.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap join" aria-labelledby="titre-depart">
+      <div class="join-img"><img loading="lazy" src="assets/images/collectif.webp" alt="Illustration d’un groupe de marcheurs en forêt"></div>
+      <div>
+        <p class="eyebrow"><span class="dash"></span>Prochain départ</p>
+        <h2 id="titre-depart">Tu viens <em>avec nous ?</em></h2>
+        <p>Tu peux venir seul ou avec des amis. Choisis une sortie à ton rythme, prépare ton sac et retrouve le groupe au départ.</p>
+        <a href="index.html#programme" class="pill dark">Trouver ma rando <span data-icon="arrow-up-right"></span></a>
+        <div class="socials"><a href="https://www.instagram.com/unpasdeplusrando/" target="_blank" rel="noopener noreferrer">Instagram <span data-icon="arrow-up-right"></span></a><a href="https://www.tiktok.com/@unpasdeplusrando" target="_blank" rel="noopener noreferrer">TikTok <span data-icon="arrow-up-right"></span></a></div>
+      </div>
+    </section>
+
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="foot-top"><div id="brand-foot"></div>
+        <a href="index.html#programme">Les randos</a><a href="a-propos.html">À propos</a><a href="cgv.html">CGV</a><button data-act="contact">Contact</button>
+        <button data-act="infos">La démo</button>
+        <a class="round" href="#a-propos" aria-label="Haut de page"><span data-icon="up"></span></a>
+      </div>
+      <div class="foot-note"><span>© Un Pas de Plus Rando</span><span>Version de démonstration · Inscriptions et paiements simulés</span></div>
+    </div>
+  </footer>
+  <dialog id="modal" aria-labelledby="modal-title"><div id="modal-body"></div></dialog>
+  <div id="status" role="status"></div>
+  <noscript>Active JavaScript pour consulter le programme et essayer la réservation.</noscript>
+</body>
+</html>
