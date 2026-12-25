@@ -1,0 +1,48 @@
+# Un Pas de Plus Rando
+
+Maquette interactive du site de Marion, en français. Elle fonctionne en local et sur un hébergement statique, sans compilation, service externe, clé API ou compte Base44.
+
+## Ouvrir la démo sur Mac
+
+Décompresse le ZIP puis double-clique sur `index.html`. Garde le dossier `assets`, les deux fichiers JavaScript et la feuille de style à côté de la page. Un navigateur récent suffit. Pour montrer le site sans envoyer le dossier, utilise la version autonome `Un-Pas-de-Plus.html` fournie séparément, qui intègre aussi les images et les polices.
+
+## Faire une visite avec Marion
+
+1. Clique sur **Trouver ma rando**. Explore les fiches ou le calendrier, passe en janvier et choisis le circuit de Barbizon.
+2. Ajoute la sortie à tes favoris avec le cœur. Clique sur **Réserver ma place**, sélectionne deux places et saisis un prénom fictif. Le total de la simulation est de 18 €.
+3. Confirme la démo puis ouvre **Mon espace** pour consulter ou annuler la simulation. Sur téléphone, l’icône en forme de personne ouvre cet espace.
+4. Essaie les filtres par lieu, niveau et distance. Pour retrouver le programme initial, clique sur **Réinitialiser**.
+5. Pour repartir de zéro, ouvre **Mon espace** puis **Mes données locales** lorsque tu as des favoris ou des réservations.
+
+## Préparer une démo sur GitHub Pages
+
+1. Crée un dépôt dédié, par exemple `un-pas-de-plus-demo`.
+2. Dépose le **contenu** du dossier décompressé dans le dépôt. Le fichier `index.html` doit apparaître à sa racine, au même niveau que le dossier `assets`. Conserve la structure de ce dossier.
+3. Dans les paramètres du dépôt, ouvre **Pages**. Choisis la publication à partir d’une branche, puis `main` (ou ta branche principale) et `/ (root)`. Enregistre.
+4. Quand la publication est terminée, ouvre l’adresse proposée par GitHub et vérifie la démo avant de partager ce lien avec Marion.
+
+Utilise l’adresse GitHub Pages pour la présentation. Laisse le domaine actuel et ses réglages chez IONOS intacts. Considère la démo comme publique dès que tu la mets en ligne. La consigne `noindex` ne protège pas l’accès. Ne dépose ni fichier clients, ni identifiants, ni clés Stripe dans le dépôt.
+
+[Guide officiel de configuration de GitHub Pages](https://docs.github.com/fr/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+## Modifier la maquette
+
+| Fichier | Contenu |
+| --- | --- |
+| `index.html` | Accueil, présentation, questions fréquentes, navigation, logo |
+| `sorties.js` | Programme affiché, prix, lieux, places indicatives et textes des fiches |
+| `style.css` | Couleurs, typographie, mise en page ordinateur et mobile |
+| `app.js` | Calendrier, filtres, favoris, simulations et brouillon de contact |
+| `assets/images/` | Huit illustrations au format WebP |
+| `assets/fonts/` | DM Sans, Manrope, Fraunces et leurs licences SIL Open Font License |
+| `assets/icone.svg` | Icône de l’onglet du navigateur |
+
+Pour ajouter une sortie, duplique une fiche dans `sorties.js`, donne-lui un identifiant unique et garde la liste dans l’ordre chronologique. Les dates suivent le format `AAAA-MM-JJ` et les horaires l’heure locale de Paris. Pour cette maquette, prévois une seule sortie par date. Le champ `image` correspond au nom de l’image dans `assets/images/`, sans l’extension `.webp`. Le marqueur `example: true` identifie une sortie fictive. Pour modifier la version du dépôt, travaille sur les fichiers sources. L’HTML autonome livré à part reste un instantané.
+
+## Contenu et limites
+
+- Le programme est figé au 25 décembre 2026. Les trois premières sorties reprennent les informations principales publiées sur [Un Pas de Plus Rando](https://unpasdeplusrando.com/). Les trois suivantes sont fictives. Les descriptions, les disponibilités et certaines durées sont indicatives. Marion devra valider les détails, les points de départ et les textes avant toute utilisation réelle.
+- Les images ont été générées pour cette présentation. Elles illustrent une ambiance de randonnée. Remplace-les par les photos autorisées du groupe si tu le souhaites.
+- Aucune inscription réelle, authentification, opération Stripe ou connexion à une base de données. Le formulaire de contact prépare un brouillon local. Il n’envoie rien.
+- Seuls les identifiants de sorties favorites ou réservées et les nombres de places sont enregistrés dans le navigateur, sous la clé `un-pas-de-plus-demo-v1`. Les prénoms et messages ne sont pas enregistrés par le site. Si le navigateur bloque le stockage, l’état reste en mémoire le temps de la visite. La version locale et celle de GitHub Pages ne se synchronisent pas.
+- Pour une mise en service réelle, il restera notamment à connecter les comptes, les inscriptions, les capacités et les paiements à un serveur et à préparer les contenus légaux avec la responsable du site.

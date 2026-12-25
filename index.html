@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172f25">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Un Pas de Plus — Randonnées en Île-de-France</title>
+  <meta name="description" content="Rejoins Marion pour une randonnée en groupe autour de Paris. Choisis une sortie selon ton niveau, ta disponibilité et ton envie du moment.">
+  <link rel="icon" href="assets/icone.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="sorties.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#programme">Passer aux randonnées</a>
+  <header id="entete">
+    <div class="wrap head-inner">
+      <a class="brand" href="#accueil" aria-label="Un Pas de Plus Rando, accueil">
+        <svg class="brand-mark" viewBox="0 0 64 54" fill="none" aria-hidden="true">
+          <circle cx="43" cy="12" r="8" fill="var(--accent)"/>
+          <g stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 38 24 8l13 19 6-7 18 21M15 21l8 1 4-5M8 41c9-7 23-11 38-9-18 2-23 6-11 9 10 2 14 5 10 9"/>
+            <path d="M10 50c2-3 6-5 12-6"/>
+          </g>
+        </svg>
+        <span>Un Pas de Plus<small>RANDO</small></span>
+      </a>
+      <nav class="links" aria-label="Navigation principale" id="nav">
+        <a href="#accueil" aria-current="location">Accueil</a>
+        <a href="#programme">Les randos</a>
+        <a href="#apropos">À propos</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="head-actions">
+        <button data-act="favorites" aria-label="Mes favoris" class="heart-head"><span data-icon="heart"></span><b id="like-count" hidden></b></button>
+        <button data-act="account" class="account"><span data-icon="user"></span>Mon espace</button>
+        <button class="burger" data-act="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="accueil" aria-label="Bienvenue chez Un Pas de Plus">
+      <div class="slides" aria-hidden="true">
+        <img src="assets/images/horizon.webp" class="show" fetchpriority="high" alt="">
+        <img src="assets/images/collectif.webp" alt="">
+        <img src="assets/images/chevreuse.webp" alt="">
+      </div>
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow"><span data-icon="pin"></span> Randonnées en Île-de-France</p>
+          <h1>Un pas de plus,<br><em>ensemble.<svg aria-hidden="true" class="rays" viewBox="0 0 65 65" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"><path d="M8 31Q13 17 20 7M24 42Q37 28 51 24M34 57Q45 54 60 55"/></svg></em></h1>
+          <p class="tagline">Des randonnées en groupe autour de Paris, pour prendre l’air, se dépasser et faire de belles rencontres.</p>
+          <a class="pill primary" href="#programme">Trouver ma rando <span data-icon="arrow-down"></span></a>
+        </div>
+        <div class="slide-controls" role="group" aria-label="Photos du collectif">
+          <span class="counter" aria-live="polite"><b>01</b><i><span></span></i>03</span>
+          <button data-act="prev-slide" aria-label="Photo précédente" class="round"><span data-icon="left"></span></button>
+          <button data-act="next-slide" aria-label="Photo suivante" class="round"><span data-icon="right"></span></button>
+        </div>
+      </div>
+    </section>
+    <section class="program wrap" id="programme">
+      <div class="section-head">
+        <div><p class="eyebrow"><span class="dash"></span>Au programme</p>
+          <h2>Les prochaines randos</h2>
+        </div>
+        <div class="tools">
+          <button class="filter-toggle" data-act="filters" aria-expanded="false" aria-controls="filter-panel"><span data-icon="filter"></span>Filtres <b hidden id="filter-count"></b></button>
+          <div class="switch" aria-label="Affichage des sorties" role="group">
+            <button data-act="grid" aria-label="Afficher les fiches" aria-pressed="true" title="Fiches"><span data-icon="grid"></span></button>
+            <button data-act="calendar" aria-label="Afficher le calendrier" aria-pressed="false" title="Calendrier"><span data-icon="calendar"></span></button>
+          </div>
+        </div>
+      </div>
+      <form class="filters" id="filter-panel" hidden>
+        <label>Lieu ou nom de la sortie<input type="search" id="query" placeholder="Ex. Fontainebleau"></label>
+        <label>Niveau<select id="level"><option value="">Tous niveaux</option><option>Facile</option><option>Modéré</option><option>Difficile</option></select></label>
+        <label>Distance<select id="length"><option value="">Toutes distances</option><option value="short">Jusqu’à 10 km</option><option value="middle">De 11 à 20 km</option><option value="long">Plus de 20 km</option></select></label>
+        <button type="button" class="link" data-act="reset">Réinitialiser</button>
+      </form>
+      <div id="results" aria-live="polite"></div>
+      <div id="more"></div>
+    </section>
+    <section class="about" id="apropos">
+      <div class="wrap about-inner">
+        <div class="about-img"><img loading="lazy" src="assets/images/collectif.webp" alt="Un groupe de randonneurs qui discutent en marchant dans la forêt."></div>
+        <div>
+          <p class="eyebrow"><span class="dash"></span>L’esprit du groupe</p>
+          <h2>On vient pour marcher.<br><em>On revient pour les gens.</em></h2>
+          <p>Un Pas de Plus, c’est le groupe de randonnée de Marion en Île-de-France. Une balade au bord de l’eau, une boucle en forêt ou un défi de 40 km, chacun choisit son aventure.</p>
+          <p>Tu viens en solo ? Au départ, on se présente. En chemin, on fait des pauses et on se retrouve aux croisements. Personne ne termine la rando tout seul.</p>
+          <a href="#programme" class="pill primary">Choisir une sortie <span data-icon="arrow-up-right"></span></a>
+        </div>
+      </div>
+    </section>
+    <section class="faq wrap" id="faq">
+      <div>
+        <p class="eyebrow"><span class="dash"></span>Infos pratiques</p>
+        <h2>Avant le départ</h2>
+        <button class="link" data-act="contact">Une autre question ? <span data-icon="arrow-up-right"></span></button>
+      </div>
+      <div class="questions">
+        <details><summary>Je débute, quelle randonnée choisir ?</summary><p>Commence par une sortie de niveau facile, de moins de 10 km. Chaque fiche précise la distance et la durée prévue. Si tu hésites entre deux sorties, écris à Marion.</p></details>
+        <details><summary>Est-ce que je peux venir seul·e ?</summary><p>Oui, bien sûr ! Retrouve le groupe au départ. On prend le temps de faire connaissance avant de commencer à marcher.</p></details>
+        <details><summary>Que mettre dans mon sac ?</summary><p>Prévois de l’eau, un en-cas, une veste adaptée à la météo et ton pique-nique pour une sortie à la journée. Porte des chaussures de marche que tu as déjà utilisées.</p></details>
+        <details><summary>Où se retrouve le groupe ?</summary><p>Le lieu de départ est indiqué sur la fiche. Cette version de démonstration donne un aperçu des sorties. Vérifie le point de rendez-vous exact et l’horaire auprès de l’organisatrice avant de te déplacer.</p></details>
+        <details><summary>Comment fonctionne la réservation ?</summary><p>Ouvre une sortie, choisis le nombre de places et confirme ta simulation. Tu la retrouveras dans « Mon espace » sur ce navigateur. Aucune inscription réelle, aucun débit et aucun envoi d’e-mail ne sont effectués.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="foot-top"><div id="brand-foot"></div>
+        <a href="#programme">Les randos</a><a href="#apropos">À propos</a><button data-act="contact">Contact</button>
+        <button data-act="infos">À propos de la démo</button>
+        <a class="round" href="#accueil" aria-label="Haut de page"><span data-icon="up"></span></a>
+      </div>
+      <div class="foot-note"><span>© Un Pas de Plus Rando</span><span>Version de démonstration · Inscriptions et paiements simulés</span></div>
+    </div>
+  </footer>
+  <dialog id="modal" aria-labelledby="modal-title"><div id="modal-body"></div></dialog>
+  <div id="status" role="status"></div>
+  <noscript>Active JavaScript pour consulter le programme et essayer la réservation.</noscript>
+</body>
+</html>
